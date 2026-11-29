@@ -23,6 +23,7 @@ const login = async (req, res) => {
             })
         }
 /* ToDo: Implement session management or token generation here for logged-in users */
+        req.session.userId = user._id
 
         return res.redirect('/')
         

@@ -12,9 +12,24 @@ const loginController = require('./controllers/login')
 const loginUserController = require('./controllers/loginUser')
 const storePostController = require('./controllers/storePost')
 const storeUserController = require('./controllers/storeUser')
+const authMiddleware = require('./middleware/authMiddleware')
+const redirectIfAuthenticatedMiddleware = require('./middleware/redirectIfAuthenticatedMiddleware')
 const validateMiddleware = require('./middleware/validateMiddleware')
+const expressSession = require('express-session');
 
-app.use(fileUpload())
+app.use(expressSession({
+    name:'learnnodejs.sid',
+    secret: 'my-secret-key',
+    resave: false,
+    saveUninitialized: false
+}));
+
+app.use((req, res, next) => {
+    res.locals.isAuthenticated = Boolean(req.session?.userId)
+    next()
+})
+
+app.use(fileUpload());
 
 /* Set EJS as the templating engine */
 app.set('view engine','ejs')
@@ -37,13 +52,16 @@ app.use((req, res, next) => {
 
 app.get('/', homeController.index)
 app.get('/post/:id', getPostController.show)
-app.get('/posts/new', newPostController.show)
-app.post('/posts/store', validateMiddleware, storePostController.store)
-app.get('/auth/register', newUserController.show)
-app.get('/auth/login', loginController.show)
-app.post('/users/register', storeUserController.store)
-app.post('/users/login', loginUserController.login)
+app.get('/posts/new', authMiddleware, newPostController.show)
+app.post('/posts/store', authMiddleware, validateMiddleware, storePostController.store)
+app.get('/auth/register', redirectIfAuthenticatedMiddleware, newUserController.show)
+app.get('/auth/login', redirectIfAuthenticatedMiddleware, loginController.show)
+app.post('/users/register', redirectIfAuthenticatedMiddleware, storeUserController.store)
+app.post('/users/login', redirectIfAuthenticatedMiddleware, loginUserController.login)
 
+app.use((req, res) => {
+    res.status(404).render('notfound')
+})
 
 /* Connect to MongoDB and start server after routes are defined */
 /* Server nur starten wenn DB-Connection hergestellt werden kann, Betriebssicherheit */

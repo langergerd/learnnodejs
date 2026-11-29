@@ -1,4 +1,5 @@
 const show = (req, res) => {
+ 
     res.render('create')
 }
 
