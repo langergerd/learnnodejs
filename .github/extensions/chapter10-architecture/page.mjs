@@ -163,6 +163,7 @@ export function createArchitecturePage() {
           <div class="card"><code>views/post.ejs</code><br><span class="small">Einzelbeitrag</span></div>
           <div class="card"><code>views/create.ejs</code><br><span class="small">Post erstellen</span></div>
           <div class="card"><code>views/register.ejs</code><br><span class="small">Registrierung</span></div>
+          <div class="card"><code>views/login.ejs</code><br><span class="small">Login</span></div>
           <div class="card"><code>views/layouts/*.ejs</code><br><span class="small">Header, Navbar, Footer, Scripts</span></div>
           <div class="card"><code>public/</code><br><span class="small">CSS, Bilder, Uploads</span></div>
         </section>
@@ -175,6 +176,8 @@ export function createArchitecturePage() {
           <div class="card"><code>storePost.store</code><br><span class="small">Bild speichern → BlogPost.create → redirect /</span></div>
           <div class="card"><code>newUserController.show</code><br><span class="small">→ views/register</span></div>
           <div class="card"><code>storeUser.store</code><br><span class="small">bcrypt.hash → User.create → redirect /</span></div>
+          <div class="card"><code>loginController.show</code><br><span class="small">→ views/login</span></div>
+          <div class="card"><code>loginUser.login</code><br><span class="small">findOne → bcrypt.compare → redirect / oder Login-Fehler</span></div>
         </section>
 
         <section class="lane model" aria-label="Model">
@@ -192,7 +195,9 @@ export function createArchitecturePage() {
         <div class="route"><span class="method">GET</span><span class="route-path">/posts/new</span><span><code>newPostController.show</code></span></div>
         <div class="route"><span class="method post">POST</span><span class="route-path">/posts/store</span><span><code>validateMiddleware → storePostController.store</code></span></div>
         <div class="route"><span class="method">GET</span><span class="route-path">/auth/register</span><span><code>newUserController.show</code></span></div>
+        <div class="route"><span class="method">GET</span><span class="route-path">/auth/login</span><span><code>loginController.show</code></span></div>
         <div class="route"><span class="method post">POST</span><span class="route-path">/users/register</span><span><code>storeUserController.store</code></span></div>
+        <div class="route"><span class="method post">POST</span><span class="route-path">/users/login</span><span><code>loginUserController.login</code></span></div>
       </section>
 
       <div class="database">
@@ -212,7 +217,7 @@ export function createArchitecturePage() {
   <script>
     document.getElementById('download').addEventListener('click', () => {
       const width = 1280;
-      const height = 1160;
+      const height = 1340;
       const colors = {
         background: '#0b1020',
         panel: '#121a2e',
@@ -293,7 +298,7 @@ export function createArchitecturePage() {
       };
       const drawLane = (selector, x, laneTitle, laneColor, laneWidth) => {
         const y = 240;
-        const laneHeight = 480;
+        const laneHeight = 600;
         addRect(x, y, laneWidth, laneHeight, '#0c1222', '#263451', 0);
         addRect(x, y, laneWidth, 4, laneColor);
         addText(x + 18, y + 34, laneTitle, 24, laneColor, 700);
@@ -337,13 +342,13 @@ export function createArchitecturePage() {
       addArrow(383, 485, 395, 485);
       addArrow(859, 485, 871, 485);
 
-      addText(32, 760, 'Aktuelles Routing', 24, colors.text, 700);
+      addText(32, 860, 'Aktuelles Routing', 24, colors.text, 700);
       const routes = [...document.querySelectorAll('.route')];
       routes.forEach((route, index) => {
         const column = index % 2;
         const row = Math.floor(index / 2);
         const x = 32 + column * 616;
-        const y = 780 + row * 70;
+        const y = 880 + row * 70;
         const routeWidth = 600;
         const method = route.querySelector('.method').textContent.trim();
         const path = route.querySelector('.route-path').textContent.trim();
@@ -359,11 +364,11 @@ export function createArchitecturePage() {
         });
       });
 
-      addRect(32, 1000, 1216, 82, '#2a2118', '#d89b54', 12);
-      addText(640, 1026, 'MongoDB', 22, '#ffc27a', 700, 'middle');
-      addText(640, 1047, 'mongodb://127.0.0.1:27017/my_database', 16, colors.text, 400, 'middle',
+      addRect(32, 1170, 1216, 82, '#2a2118', '#d89b54', 12);
+      addText(640, 1196, 'MongoDB', 22, '#ffc27a', 700, 'middle');
+      addText(640, 1217, 'mongodb://127.0.0.1:27017/my_database', 16, colors.text, 400, 'middle',
         'ui-monospace, SFMono-Regular, Menlo, monospace');
-      addText(640, 1070, 'Mongoose Collection-Zugriff über BlogPost und User', 15, colors.muted, 400, 'middle');
+      addText(640, 1240, 'Mongoose Collection-Zugriff über BlogPost und User', 15, colors.muted, 400, 'middle');
 
       const legend = [
         ['View', colors.view],
@@ -373,8 +378,8 @@ export function createArchitecturePage() {
       ];
       let legendX = 32;
       legend.forEach(([label, color]) => {
-        elements.push('<circle cx="' + (legendX + 6) + '" cy="1122" r="6" fill="' + color + '"/>');
-        addText(legendX + 18, 1127, label, 16, colors.muted);
+        elements.push('<circle cx="' + (legendX + 6) + '" cy="1290" r="6" fill="' + color + '"/>');
+        addText(legendX + 18, 1295, label, 16, colors.muted);
         legendX += label === 'Controller' ? 144 : label === 'Middleware' ? 142 : 92;
       });
       elements.push('</svg>');
