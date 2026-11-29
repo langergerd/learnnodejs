@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "initialization": "module",
+  "canvases": [
+    {
+      "id": "learnnodejs-chapter10-architecture",
+      "displayName": "Chapter10 Architektur",
+      "description": "Zeigt MVC-Aufbau und aktuelles Routing der Chapter10-Applikation."
+    }
+  ]
+}
