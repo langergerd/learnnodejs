@@ -13,6 +13,13 @@
                     <li class="nav-item"><a class="nav-link px-lg-3 py-3 py-lg-4" href="/auth/login">Login</a></li>
                 <% } %>
                 <li class="nav-item"><a class="nav-link px-lg-3 py-3 py-lg-4" href="/posts/new">New Post</a></li>
+                <% if (isAuthenticated) { %>
+                    <li class="nav-item">
+                        <form class="m-0" action="/users/logout" method="POST">
+                            <button class="nav-link px-lg-3 py-3 py-lg-4 border-0 bg-transparent text-uppercase fw-bold" type="submit">Logout</button>
+                        </form>
+                    </li>
+                <% } %>
                 <% if (!isAuthenticated) { %>
                     <li class="nav-item"><a class="nav-link px-lg-3 py-3 py-lg-4" href="/auth/register">Register</a></li>
                 <% } %>

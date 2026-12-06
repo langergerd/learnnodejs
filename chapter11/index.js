@@ -10,6 +10,7 @@ const newPostController = require('./controllers/newPostController')
 const newUserController = require('./controllers/newUsers')
 const loginController = require('./controllers/login')
 const loginUserController = require('./controllers/loginUser')
+const logoutController = require('./controllers/logout')
 const storePostController = require('./controllers/storePost')
 const storeUserController = require('./controllers/storeUser')
 const authMiddleware = require('./middleware/authMiddleware')
@@ -58,6 +59,7 @@ app.get('/auth/register', redirectIfAuthenticatedMiddleware, newUserController.s
 app.get('/auth/login', redirectIfAuthenticatedMiddleware, loginController.show)
 app.post('/users/register', redirectIfAuthenticatedMiddleware, storeUserController.store)
 app.post('/users/login', redirectIfAuthenticatedMiddleware, loginUserController.login)
+app.post('/users/logout', logoutController.logout)
 
 app.use((req, res) => {
     res.status(404).render('notfound')
